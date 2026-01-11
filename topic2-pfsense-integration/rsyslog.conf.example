@@ -1,0 +1,30 @@
+# rsyslog 配置範例 - 接收 pfSense syslog
+# 將此配置添加到 /etc/rsyslog.conf 或創建 /etc/rsyslog.d/pfsense.conf
+
+# 啟用 UDP 接收（pfSense 預設使用 UDP 514）
+$ModLoad imudp
+$UDPServerRun 514
+
+# 啟用 TCP 接收（可選，更可靠）
+$ModLoad imtcp
+$InputTCPServerRun 514
+
+# pfSense 日誌模板
+$template pfsense_log, "/var/log/pfsense_%fromhost-ip%.log"
+$template pfsense_sensei_log, "/var/log/pfsense_sensei_%fromhost-ip%.log"
+
+# 接收 pfSense 日誌並分類
+# 防火牆日誌 (filterlog)
+:fromhost-ip, isequal, "192.168.1.1" :msg, contains, "filterlog" -?pfsense_log
+& stop
+
+# Sensei 日誌
+:fromhost-ip, isequal, "192.168.1.1" :msg, contains, "sensei" -?pfsense_sensei_log
+& stop
+
+# 其他 pfSense 系統日誌
+:fromhost-ip, isequal, "192.168.1.1" -?pfsense_log
+& stop
+
+# 注意：請將 192.168.1.1 替換為您的 pfSense IP 地址
+

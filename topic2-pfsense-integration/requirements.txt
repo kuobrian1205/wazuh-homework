@@ -1,0 +1,18 @@
+# pfSense 與 Wazuh 整合
+# Python dependencies (可選，用於腳本和工具)
+
+# 網路請求
+requests>=2.31.0
+
+# 日誌處理
+python-json-logger>=2.0.7
+
+# 日期時間處理
+python-dateutil>=2.8.2
+
+# SSH 連接 (用於自動化腳本，可選)
+paramiko>=3.4.0
+
+# 配置解析
+pyyaml>=6.0.1
+

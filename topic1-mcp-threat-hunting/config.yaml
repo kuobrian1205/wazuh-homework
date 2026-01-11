@@ -1,0 +1,32 @@
+# MCP Server for Wazuh 配置文件
+
+wazuh:
+  api_url: "https://localhost:55000"
+  api_user: "wazuh-wui"
+  api_password: "wazuh-wui"
+  verify_ssl: false  # 開發環境可設為 false，生產環境應為 true
+  timeout: 30
+
+server:
+  host: "localhost"
+  port: 8000
+  debug: true
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/mcp_server.log"
+
+# LangChain 配置 (可選)
+langchain:
+  enabled: true
+  model: "gpt-3.5-turbo"  # 或 "gpt-4"
+  temperature: 0.7
+  max_tokens: 1000
+
+# Threat Hunting 配置
+threat_hunting:
+  default_time_range: 3600  # 預設查詢時間範圍（秒）
+  max_results: 1000
+  enable_agent: true
+

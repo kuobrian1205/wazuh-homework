@@ -1,0 +1,18 @@
+# Wazuh Homework Project - 統一依賴文件
+# 請根據需要使用各主題目錄下的 requirements.txt
+
+# 通用依賴
+pyyaml>=6.0.1
+python-dotenv>=1.0.0
+python-json-logger>=2.0.7
+python-dateutil>=2.8.2
+
+# 主題 1: MCP Threat Hunting
+# 見 topic1-mcp-threat-hunting/requirements.txt
+
+# 主題 2: pfSense Integration
+# 見 topic2-pfsense-integration/requirements.txt
+
+# 主題 3: ET-BERT Analysis
+# 見 topic3-et-bert-analysis/requirements.txt
+

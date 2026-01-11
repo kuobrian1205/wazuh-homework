@@ -1,0 +1,57 @@
+# ET-BERT 配置文件
+
+# 模型配置
+model:
+  name: "ET-BERT"
+  model_path: "models/et-bert-base"  # 預訓練模型路徑
+  fine_tuned_path: "models/et-bert-fine-tuned"  # 微調模型路徑
+  max_length: 512
+  batch_size: 32
+  device: "cuda"  # 或 "cpu"
+
+# 數據配置
+data:
+  pcap_dir: "data/pcaps"
+  processed_dir: "data/processed"
+  labels_file: "data/labels.csv"
+  
+  # 測試目標
+  targets:
+    - "TeamViewer"
+    - "AnyDesk"
+    - "Ransomware"
+    - "CobaltStrike"
+    - "Normal"
+
+# 訓練配置（如果需要微調）
+training:
+  learning_rate: 2e-5
+  num_epochs: 10
+  warmup_steps: 100
+  weight_decay: 0.01
+  output_dir: "models/fine-tuned"
+
+# 評估配置
+evaluation:
+  test_split: 0.2
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1_score"
+    - "confusion_matrix"
+
+# LLM 比較配置
+llm_comparison:
+  enabled: true
+  models:
+    - "ET-BERT"
+    - "BERT-base"
+    - "DistilBERT"
+  comparison_output: "results/llm_comparison.csv"
+
+# 日誌配置
+logging:
+  level: "INFO"
+  file: "logs/et_bert.log"
+

@@ -1,0 +1,49 @@
+=== GitHub 上傳快速步驟 ===
+
+【方法 1: 使用 GitHub Desktop（最簡單）】
+
+1. 下載安裝 GitHub Desktop: https://desktop.github.com/
+
+2. 登入 GitHub Desktop
+
+3. File → Add local repository → 選擇 C:\Users\user\wazuh\wazuh-homework
+
+4. 左下角輸入: "Initial commit: Wazuh homework project"
+
+5. 點擊 "Commit to main"
+
+6. 點擊 "Publish repository" → 取消勾選 private（如果要公開）→ Publish
+
+完成！
+
+
+【方法 2: 使用命令行】
+
+1. 在 PowerShell 中執行（在 wazuh-homework 目錄下）：
+
+   git init
+   git add .
+   git config --global user.name "您的姓名"
+   git config --global user.email "您的email"
+   git commit -m "Initial commit: Wazuh homework project"
+
+2. 在 GitHub 網站創建新倉庫：
+   - 登入 https://github.com
+   - 點擊 + → New repository
+   - 名稱: wazuh-homework
+   - 不要勾選 README
+   - 點擊 Create repository
+
+3. 執行 GitHub 顯示的命令（類似這樣）：
+   
+   git remote add origin https://github.com/您的用戶名/wazuh-homework.git
+   git branch -M main
+   git push -u origin main
+
+4. 輸入 GitHub 用戶名和 Personal Access Token（不是密碼）
+   - Token 創建: GitHub → Settings → Developer settings → Personal access tokens
+
+完成！
+
+詳細說明請看: GitHub上傳指南.md
+

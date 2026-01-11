@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 模型和數據
+*.pkl
+*.h5
+*.pt
+*.pth
+models/
+data/
+*.pcap
+*.pcapng
+
+# 日誌
+*.log
+logs/
+
+# 環境變數
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 臨時文件
+*.tmp
+*.temp
+tmp/
+temp/
+
+# Wazuh
+/var/ossec/
+
+# Node.js (如果需要)
+node_modules/
+npm-debug.log
+yarn-error.log
+

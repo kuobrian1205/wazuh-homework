@@ -1,0 +1,24 @@
+<!-- Wazuh Agent 配置片段 - pfSense 整合 -->
+<!-- 將此配置添加到 /var/ossec/etc/ossec.conf 的 <ossec_config> 區塊中 -->
+
+<!-- pfSense syslog 接收 -->
+<localfile>
+  <log_format>syslog</log_format>
+  <location>/var/log/pfsense.log</location>
+  <alias>pfsense_firewall</alias>
+</localfile>
+
+<!-- Sensei 日誌（如果使用） -->
+<localfile>
+  <log_format>syslog</log_format>
+  <location>/var/log/pfsense_sensei.log</location>
+  <alias>pfsense_sensei</alias>
+</localfile>
+
+<!-- pfSense 系統日誌 -->
+<localfile>
+  <log_format>syslog</log_format>
+  <location>/var/log/pfsense_system.log</location>
+  <alias>pfsense_system</alias>
+</localfile>
+
